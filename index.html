@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwapCheck — Check Before You Swap (Solana)</title>
+<meta name="description" content="SwapCheck helps crypto newcomers check a Solana token in plain words, see how much of any token a payment needs, and get a weekly digest of their wallet — all from live CoinGecko data.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🔍 SwapCheck</h1>
+    <p class="tagline">Check before you swap. Plain words, live data, no jargon.</p>
+    <p class="attrib">Data by <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a> · Solana mainnet · <span id="api-mode">Data: CoinGecko API</span></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="check" role="tab">1 · Check a Token</button>
+    <button class="tab-btn" data-tab="pay" role="tab">2 · Pay With Any Token</button>
+    <button class="tab-btn" data-tab="digest" role="tab">3 · My Weekly Digest</button>
+  </nav>
+
+  <!-- ============ TAB 1: CHECK TOKEN ============ -->
+  <section id="panel-check" class="tab-panel active">
+    <h2>Is this token safe?</h2>
+    <p class="intro">Paste a Solana token address. SwapCheck reads the live data and tells you, in plain words, whether it looks safe — and why.</p>
+
+    <label class="field-label" for="check-input">Token address</label>
+    <div class="row">
+      <input id="check-input" class="input" placeholder="e.g. DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" autocomplete="off" spellcheck="false">
+      <button id="check-btn" class="btn">Check it</button>
+    </div>
+
+    <p class="field-label">Or tap a trending token:</p>
+    <div id="trending-list" class="chips"><span class="muted">Loading trending tokens…</span></div>
+
+    <p id="check-status" class="status"></p>
+    <div id="check-result"></div>
+  </section>
+
+  <!-- ============ TAB 2: PAY WITH ANY TOKEN ============ -->
+  <section id="panel-pay" class="tab-panel">
+    <h2>Pay with any token</h2>
+    <p class="intro">Someone asks you to pay in dollars, but you only have crypto? Enter the amount and pick a token — SwapCheck shows how much of that token you need, at the live price. <b>This is a quote only. No payment is ever sent from here.</b></p>
+
+    <label class="field-label">Which token do you have?</label>
+    <div id="pay-token-list" class="pay-tokens"><span class="muted">Loading tokens…</span></div>
+
+    <label class="field-label" for="pay-usd">How much do you want to pay? (US dollars)</label>
+    <div class="row">
+      <input id="pay-usd" class="input" type="number" min="0" step="0.01" placeholder="e.g. 25" inputmode="decimal">
+      <button id="pay-quote-btn" class="btn">How much is that?</button>
+    </div>
+
+    <label class="field-label" for="pay-recipient">Who are you paying? (optional — their wallet address)</label>
+    <input id="pay-recipient" class="input" placeholder="e.g. 7xKX… (optional)" autocomplete="off" spellcheck="false">
+    <label class="field-label" for="pay-memo">Note for the payment (optional)</label>
+    <input id="pay-memo" class="input" placeholder="e.g. Coffee ☕ (optional)" autocomplete="off">
+
+    <div id="pay-result"></div>
+  </section>
+
+  <!-- ============ TAB 3: WEEKLY DIGEST ============ -->
+  <section id="panel-digest" class="tab-panel">
+    <h2>My weekly digest</h2>
+    <p class="intro">Connect your wallet and see how your tokens did this week: what each one is worth now vs about a week ago, and your total change. SwapCheck only <b>reads</b> your wallet — it never asks you to sign or send anything.</p>
+
+    <div class="row">
+      <button id="connect-wallet" class="btn">Connect wallet</button>
+      <button id="digest-btn" class="btn secondary" disabled>Build my weekly digest</button>
+    </div>
+    <p id="wallet-info" class="status"></p>
+    <p id="digest-status" class="status"></p>
+    <div id="digest-result"></div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="settings">
+    <button id="settings-toggle" class="link-btn">⚙️ Settings: use my own CoinGecko API key (optional)</button>
+    <div id="settings-panel" class="settings-panel">
+      <p>SwapCheck works without a key (CoinGecko's free public data). If you have a free CoinGecko Demo API key, paste it here for higher limits. It stays in this browser only — it is never sent anywhere else.</p>
+      <div class="row">
+        <input id="api-key-input" class="input" placeholder="CoinGecko Demo API key (optional)" autocomplete="off" spellcheck="false">
+        <button id="api-key-save" class="btn secondary">Save key</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <h3>How SwapCheck uses CoinGecko</h3>
+    <ul>
+      <li><b>Check a token</b> — token price, market cap, liquidity pools, 24h trades, holders, honeypot flag, mint/freeze authorities, developer holdings (GeckoTerminal onchain API).</li>
+      <li><b>Pay with any token</b> — live token price from trending pools and the token endpoint (GeckoTerminal onchain API).</li>
+      <li><b>Weekly digest</b> — live token prices now and ~7 days ago from pool OHLCV history (GeckoTerminal onchain API); balances from the public Solana RPC.</li>
+    </ul>
+    <p class="muted">Data: CoinGecko API (GeckoTerminal onchain, Solana network). Optional keyed mode uses api.coingecko.com/api/v3/onchain with a Demo API key stored only in your browser. SwapCheck is a hackathon demo (Long Tail, CoinGecko + Superteam, Dec 2026). It is not financial advice — always do your own research.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>SwapCheck — built for the Long Tail hackathon (CoinGecko + Superteam). Data: <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a>. Not financial advice.</p>
+  </div>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
